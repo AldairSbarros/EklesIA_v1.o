@@ -1,0 +1,21 @@
+services:
+  eklesia_core:
+    build: .
+    container_name: eklesia_core
+    environment:
+      - PYTHONPATH=/app
+      - STREAMLIT_SERVER_ENABLE_CORS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    command: sh -c "uvicorn src.api.app_api:app --host 0.0.0.0 --port 8000 & streamlit run src/frontend/app_ui.py --server.port 8502 --server.address 0.0.0.0 --server.enableCORS=false --server.enableXsrfProtection=false"
+    ports:
+      - "8000:8000"
+      - "8502:8502"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+      - ./src:/app/src
+    env_file:
+      - .env
+    restart: always

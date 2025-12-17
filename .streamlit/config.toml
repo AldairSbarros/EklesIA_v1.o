@@ -1,0 +1,6 @@
+[server]
+enableCORS = true
+enableXsrfProtection = false
+# Permite que ele se conecte a qualquer host/IP
+# para evitar problemas de rede em ambientes como o ICP
+headless = true

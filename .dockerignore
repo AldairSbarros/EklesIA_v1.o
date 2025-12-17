@@ -1,0 +1,13 @@
+# Ignora a pasta pesada de livros (Ajuste o nome se for diferente)
+data/biblioteca_bruta
+data/banco_vetorial
+data/memoria_sermoes
+
+# Ignora ambientes virtuais e cache (lixo desnecessário)
+venv/
+.env
+__pycache__/
+*.pyc
+.git/
+.gitignore
+README.md
